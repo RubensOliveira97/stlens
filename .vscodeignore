@@ -1,0 +1,9 @@
+test/**
+.vscode/**
+*.vsix
+tools/**
+test/**
+.github/**
+CONTRIBUTING.md
+.gitattributes
+.gitignore

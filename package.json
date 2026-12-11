@@ -1,0 +1,130 @@
+{
+  "name": "stlens",
+  "displayName": "STLens for CODESYS",
+  "description": "Tooltips, autocomplete, parameter help and colours for IEC 61131-3 Structured Text (CODESYS), including vendor library blocks exported as declaration files.",
+  "version": "0.2.0",
+  "publisher": "rubens-moreno",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onLanguage:stlens-structured-text",
+    "workspaceContains:**/*.st"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "stlens-structured-text",
+        "aliases": [
+          "CODESYS Structured Text",
+          "stlens-structured-text"
+        ],
+        "extensions": [
+          ".st",
+          ".iecst"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "stlens-structured-text",
+        "scopeName": "source.stlens-structured-text",
+        "path": "./syntaxes/structured-text.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "STLens for CODESYS",
+      "properties": {
+        "stlens.libraryPaths": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "markdownDescription": "Folders that contain the library declaration files (`.st`) exported from CODESYS. Absolute paths (for example `C:/codesys_library_stubs`) or paths relative to the first workspace folder."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "stlens.reindex",
+        "title": "STLens: Re-index declarations"
+      },
+      {
+        "command": "stlens.showIndexSummary",
+        "title": "STLens: Show index summary"
+      }
+    ],
+    "configurationDefaults": {
+      "[stlens-structured-text]": {
+        "editor.semanticHighlighting.enabled": true
+      }
+    },
+    "semanticTokenScopes": [
+      {
+        "language": "stlens-structured-text",
+        "scopes": {
+          "class": [
+            "entity.name.type.class"
+          ],
+          "function": [
+            "entity.name.function"
+          ],
+          "parameter": [
+            "variable.parameter"
+          ],
+          "enumMember": [
+            "variable.other.enummember"
+          ],
+          "property": [
+            "variable.other.property"
+          ],
+          "struct": [
+            "entity.name.type.struct"
+          ],
+          "enum": [
+            "entity.name.type.enum"
+          ],
+          "namespace": [
+            "entity.name.namespace"
+          ],
+          "method": [
+            "entity.name.function.member"
+          ]
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test",
+    "package": "vsce package --no-dependencies --allow-missing-repository --skip-license"
+  },
+  "keywords": [
+    "codesys",
+    "structured text",
+    "iec 61131-3",
+    "plc",
+    "st",
+    "autocomplete"
+  ],
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#182030",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RubensOliveira97/stlens.git"
+  },
+  "bugs": {
+    "url": "https://github.com/RubensOliveira97/stlens/issues"
+  },
+  "homepage": "https://github.com/RubensOliveira97/stlens#readme"
+}

@@ -1,0 +1,6 @@
+// kind reported by CODESYS: Function
+FUNCTION BAUDRATE_TO_UINT : UINT
+VAR_INPUT
+    baudrate : CAN_BAUDRATE;
+END_VAR
+END_FUNCTION

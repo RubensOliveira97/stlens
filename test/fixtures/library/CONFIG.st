@@ -1,0 +1,6 @@
+// kind reported by CODESYS: VarGlobal
+// members of CONFIG
+VAR_GLOBAL
+    FILTER_MODE : FILTER_MODE;
+    CHANNEL_MODE : CHANNEL_MODE;
+END_VAR

@@ -1,0 +1,79 @@
+{
+  "scopeName": "source.stlens-structured-text",
+  "name": "CODESYS Structured Text",
+  "patterns": [
+    {
+      "name": "comment.line.double-slash.stlens-structured-text",
+      "match": "//.*$"
+    },
+    {
+      "name": "comment.block.stlens-structured-text",
+      "begin": "\\(\\*",
+      "end": "\\*\\)"
+    },
+    {
+      "name": "string.quoted.single.stlens-structured-text",
+      "begin": "'",
+      "end": "'",
+      "patterns": [
+        {
+          "match": "\\$.",
+          "name": "constant.character.escape.stlens-structured-text"
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.double.stlens-structured-text",
+      "begin": "\"",
+      "end": "\""
+    },
+    {
+      "name": "constant.numeric.stlens-structured-text",
+      "match": "\\b(?:\\d+#[0-9A-Fa-f_]+|T#[\\w.]+|TIME#[\\w.]+|\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?)\\b"
+    },
+    {
+      "name": "constant.language.boolean.stlens-structured-text",
+      "match": "(?i)\\b(?:TRUE|FALSE)\\b"
+    },
+    {
+      "name": "storage.type.stlens-structured-text",
+      "match": "(?i)\\b(?:BOOL|BYTE|WORD|DWORD|LWORD|SINT|USINT|INT|UINT|DINT|UDINT|LINT|ULINT|REAL|LREAL|TIME|LTIME|DATE|DT|TOD|STRING|WSTRING|ANY|ARRAY|POINTER|REFERENCE|REF_TO|TO)\\b"
+    },
+    {
+      "name": "keyword.declaration.stlens-structured-text",
+      "match": "(?i)\\b(?:END_)?(?:FUNCTION_BLOCK|FUNCTION|PROGRAM|METHOD|PROPERTY|ACTION|INTERFACE|TYPE|STRUCT|UNION|VAR_INPUT|VAR_OUTPUT|VAR_IN_OUT|VAR_GLOBAL|VAR_EXTERNAL|VAR_TEMP|VAR_STAT|VAR_INST|VAR)\\b"
+    },
+    {
+      "name": "storage.modifier.stlens-structured-text",
+      "match": "(?i)\\b(?:CONSTANT|RETAIN|PERSISTENT|EXTENDS|IMPLEMENTS|ABSTRACT|FINAL|PUBLIC|PRIVATE|PROTECTED|INTERNAL|AT)\\b"
+    },
+    {
+      "name": "keyword.control.stlens-structured-text",
+      "match": "(?i)\\b(?:IF|THEN|ELSE|ELSIF|END_IF|CASE|OF|END_CASE|FOR|BY|DO|END_FOR|WHILE|END_WHILE|REPEAT|UNTIL|END_REPEAT|RETURN|EXIT|CONTINUE|JMP)\\b"
+    },
+    {
+      "name": "keyword.operator.word.stlens-structured-text",
+      "match": "(?i)\\b(?:AND|OR|XOR|NOT|MOD|AND_THEN|OR_ELSE)\\b"
+    },
+    {
+      "name": "keyword.operator.assignment.stlens-structured-text",
+      "match": ":=|=>"
+    },
+    {
+      "name": "keyword.operator.stlens-structured-text",
+      "match": "<>|<=|>=|[-+*/<>=&^]"
+    },
+    {
+      "name": "entity.name.function.stlens-structured-text",
+      "match": "\\b[A-Za-z_]\\w*(?=\\s*\\()"
+    },
+    {
+      "name": "variable.other.property.stlens-structured-text",
+      "match": "(?<=\\.)\\s*[A-Za-z_]\\w*"
+    },
+    {
+      "name": "variable.other.stlens-structured-text",
+      "match": "\\b[A-Za-z_]\\w*\\b"
+    }
+  ]
+}
